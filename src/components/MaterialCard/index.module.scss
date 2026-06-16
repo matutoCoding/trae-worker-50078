@@ -1,0 +1,103 @@
+@use '@/styles/variables.scss' as *;
+
+.card {
+  background-color: $color-bg-card;
+  border-radius: $radius-lg;
+  box-shadow: 0 2rpx 12rpx rgba(139, 69, 19, 0.08);
+  padding: $spacing-lg;
+  margin-bottom: $spacing-md;
+  display: flex;
+  transition: all $transition-base;
+
+  &:active {
+    transform: scale(0.98);
+    box-shadow: 0 1rpx 6rpx rgba(139, 69, 19, 0.1);
+  }
+
+  .image {
+    width: 160rpx;
+    height: 160rpx;
+    border-radius: $radius-md;
+    margin-right: $spacing-lg;
+    flex-shrink: 0;
+  }
+
+  .content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-width: 0;
+
+    .header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: $spacing-sm;
+
+      .name {
+        font-size: $font-size-lg;
+        font-weight: $font-weight-semibold;
+        color: $color-text-primary;
+        @include text-ellipsis;
+        flex: 1;
+        margin-right: $spacing-sm;
+      }
+    }
+
+    .infoRow {
+      display: flex;
+      gap: $spacing-md;
+      margin-bottom: $spacing-sm;
+
+      .infoItem {
+        display: flex;
+        flex-direction: column;
+
+        .infoLabel {
+          font-size: $font-size-xs;
+          color: $color-text-tertiary;
+          margin-bottom: 2rpx;
+        }
+
+        .infoValue {
+          font-size: $font-size-sm;
+          color: $color-text-secondary;
+          font-weight: $font-weight-medium;
+
+          &.warning {
+            color: $color-warning;
+          }
+        }
+
+        .priceValue {
+          font-size: $font-size-sm;
+          color: $color-primary;
+          font-weight: $font-weight-semibold;
+        }
+      }
+    }
+
+    .categoryRow {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+
+      .categoryTag {
+        background-color: $color-tag-bg-primary;
+        padding: 2rpx 12rpx;
+        border-radius: $radius-sm;
+
+        .categoryText {
+          font-size: $font-size-xs;
+          color: $color-primary;
+        }
+      }
+
+      .quality {
+        font-size: $font-size-xs;
+        color: $color-text-tertiary;
+      }
+    }
+  }
+}

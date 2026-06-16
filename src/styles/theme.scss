@@ -1,0 +1,42 @@
+// ============================================
+// 主题配色变量（传统香道制香坊）
+// ============================================
+
+// 品牌主题色：深赭色 - 代表沉香、檀香的沉稳
+$color-primary: #8B4513;
+$color-primary-light: #A0522D;
+$color-primary-dark: #654321;
+
+// 功能色
+$color-success: #2E8B57;
+$color-warning: #D2691E;
+$color-error: #B22222;
+$color-info: #4682B4;
+
+// 背景色：宣纸色、象牙白
+$color-bg-page: #FDF5E6;
+$color-bg-card: #FFFAF0;
+$color-bg-hover: #FAF0E6;
+
+// 文本色：褐色系
+$color-text-primary: #3D2914;
+$color-text-secondary: #6B5344;
+$color-text-tertiary: #9C8A7A;
+$color-text-disabled: #C9BFAE;
+$color-text-white: #FFFAF0;
+
+// 边框色：浅棕褐色
+$color-border: #E8DCC8;
+$color-divider: #F0E6D3;
+
+// 业务色
+$color-stock-ok: #2E8B57;
+$color-stock-warning: #D2691E;
+$color-aging: #8B4513;
+$color-completed: #2E8B57;
+$color-pending: #D2691E;
+
+// 标签背景色
+$color-tag-bg-primary: rgba(139, 69, 19, 0.1);
+$color-tag-bg-success: rgba(46, 139, 87, 0.1);
+$color-tag-bg-warning: rgba(210, 105, 30, 0.1);

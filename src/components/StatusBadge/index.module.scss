@@ -1,0 +1,42 @@
+@use '@/styles/variables.scss' as *;
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: $radius-sm;
+  white-space: nowrap;
+
+  &.sm {
+    padding: 2rpx 12rpx;
+    .text {
+      font-size: $font-size-xs;
+    }
+    .dot {
+      width: 8rpx;
+      height: 8rpx;
+      margin-right: 6rpx;
+    }
+  }
+
+  &.md {
+    padding: 4rpx 16rpx;
+    .text {
+      font-size: $font-size-sm;
+    }
+    .dot {
+      width: 10rpx;
+      height: 10rpx;
+      margin-right: 8rpx;
+    }
+  }
+
+  .dot {
+    border-radius: $radius-round;
+  }
+
+  .text {
+    font-weight: $font-weight-medium;
+    line-height: 1.4;
+  }
+}

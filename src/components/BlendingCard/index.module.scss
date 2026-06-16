@@ -1,0 +1,107 @@
+@use '@/styles/variables.scss' as *;
+
+.card {
+  background-color: $color-bg-card;
+  border-radius: $radius-lg;
+  box-shadow: 0 2rpx 12rpx rgba(139, 69, 19, 0.08);
+  padding: $spacing-lg;
+  margin-bottom: $spacing-md;
+  display: flex;
+  transition: all $transition-base;
+
+  &:active {
+    transform: scale(0.98);
+    box-shadow: 0 1rpx 6rpx rgba(139, 69, 19, 0.1);
+  }
+
+  .image {
+    width: 140rpx;
+    height: 140rpx;
+    border-radius: $radius-md;
+    margin-right: $spacing-lg;
+    flex-shrink: 0;
+  }
+
+  .content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-width: 0;
+
+    .header {
+      margin-bottom: $spacing-sm;
+
+      .titleRow {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 4rpx;
+
+        .formulaName {
+          font-size: $font-size-lg;
+          font-weight: $font-weight-semibold;
+          color: $color-text-primary;
+          @include text-ellipsis;
+          flex: 1;
+          margin-right: $spacing-sm;
+        }
+      }
+
+      .batchNo {
+        font-size: $font-size-xs;
+        color: $color-text-tertiary;
+      }
+    }
+
+    .infoRow {
+      display: flex;
+      gap: $spacing-md;
+      margin-bottom: $spacing-sm;
+
+      .infoItem {
+        display: flex;
+        flex-direction: column;
+
+        .infoLabel {
+          font-size: $font-size-xs;
+          color: $color-text-tertiary;
+          margin-bottom: 2rpx;
+        }
+
+        .infoValue {
+          font-size: $font-size-sm;
+          color: $color-text-secondary;
+          font-weight: $font-weight-medium;
+        }
+      }
+    }
+
+    .progressWrapper {
+      display: flex;
+      align-items: center;
+      gap: $spacing-sm;
+
+      .progressBar {
+        flex: 1;
+        height: 12rpx;
+        background-color: $color-divider;
+        border-radius: $radius-round;
+        overflow: hidden;
+
+        .progressFill {
+          height: 100%;
+          background: linear-gradient(90deg, $color-primary 0%, $color-primary-light 100%);
+          border-radius: $radius-round;
+          transition: width $transition-base;
+        }
+      }
+
+      .progressText {
+        font-size: $font-size-xs;
+        color: $color-text-tertiary;
+        white-space: nowrap;
+      }
+    }
+  }
+}

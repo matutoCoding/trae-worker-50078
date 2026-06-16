@@ -1,0 +1,48 @@
+@use '@/styles/variables.scss' as *;
+
+.header {
+  position: relative;
+  padding: $spacing-lg 0 $spacing-xl;
+  margin-bottom: $spacing-md;
+  overflow: hidden;
+
+  .content {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+
+    .textContainer {
+      flex: 1;
+
+      .title {
+        font-size: $font-size-xxl;
+        font-weight: $font-weight-bold;
+        color: $color-text-primary;
+        line-height: 1.3;
+        margin-bottom: $spacing-xs;
+      }
+
+      .subtitle {
+        font-size: $font-size-sm;
+        color: $color-text-secondary;
+        line-height: $line-height-normal;
+      }
+    }
+
+    .action {
+      flex-shrink: 0;
+      margin-left: $spacing-md;
+    }
+  }
+
+  .decoration {
+    position: absolute;
+    top: -40rpx;
+    right: -40rpx;
+    width: 120rpx;
+    height: 120rpx;
+    border-radius: $radius-round;
+    background: linear-gradient(135deg, rgba(139, 69, 19, 0.1) 0%, rgba(160, 82, 45, 0.05) 100%);
+    z-index: 0;
+  }
+}

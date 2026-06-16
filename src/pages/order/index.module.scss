@@ -1,0 +1,132 @@
+@use '@/styles/variables.scss' as *;
+
+.page {
+  min-height: 100vh;
+  box-sizing: border-box;
+}
+
+.statsSection {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: $spacing-sm;
+  margin-bottom: $spacing-md;
+
+  .statCard {
+    background-color: $color-bg-card;
+    border-radius: $radius-lg;
+    padding: $spacing-md;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    transition: all $transition-base;
+    box-shadow: 0 2rpx 8rpx rgba(139, 69, 19, 0.06);
+
+    &:active {
+      transform: scale(0.96);
+    }
+
+    .statValue {
+      font-size: $font-size-xl;
+      font-weight: $font-weight-bold;
+      color: $color-primary;
+      margin-bottom: 4rpx;
+    }
+
+    .statLabel {
+      font-size: $font-size-xs;
+      color: $color-text-secondary;
+    }
+  }
+}
+
+.tabSection {
+  margin-bottom: $spacing-md;
+
+  .tabs {
+    @include scroll-x-container;
+    margin: 0 -$page-padding;
+    padding: 0 $page-padding;
+    background-color: $color-bg-card;
+    border-radius: $radius-lg;
+    padding-top: 6rpx;
+    padding-bottom: 6rpx;
+    box-shadow: 0 2rpx 8rpx rgba(139, 69, 19, 0.06);
+
+    .tabItem {
+      @include scroll-x-item(auto);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 $spacing-lg;
+      height: 80rpx;
+      border-radius: $radius-md;
+      margin-right: $spacing-sm;
+      transition: all $transition-base;
+
+      &.active {
+        background: linear-gradient(135deg, $color-primary 0%, $color-primary-light 100%);
+
+        .tabText {
+          color: $color-text-white;
+          font-weight: $font-weight-semibold;
+        }
+      }
+
+      &:active {
+        transform: scale(0.96);
+      }
+
+      .tabText {
+        font-size: $font-size-sm;
+        color: $color-text-secondary;
+        white-space: nowrap;
+        transition: all $transition-base;
+      }
+    }
+  }
+}
+
+.listSection {
+  .listHeader {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: $spacing-md;
+
+    .listTitle {
+      font-size: $font-size-lg;
+      font-weight: $font-weight-semibold;
+      color: $color-text-primary;
+    }
+
+    .listCount {
+      font-size: $font-size-sm;
+      color: $color-text-tertiary;
+    }
+  }
+}
+
+.emptyWrapper {
+  padding-top: $spacing-xl * 2;
+}
+
+.fabButton {
+  @include button-reset;
+  position: fixed;
+  right: $page-padding;
+  bottom: calc(env(safe-area-inset-bottom) + 120rpx);
+  width: 112rpx;
+  height: 112rpx;
+  border-radius: $radius-round;
+  background: linear-gradient(135deg, $color-primary 0%, $color-primary-light 100%);
+  box-shadow: 0 6rpx 24rpx rgba(139, 69, 19, 0.3);
+  color: $color-text-white;
+  font-size: 48rpx;
+  font-weight: $font-weight-bold;
+  z-index: 100;
+
+  &:active {
+    transform: scale(0.95);
+    opacity: 0.9;
+  }
+}

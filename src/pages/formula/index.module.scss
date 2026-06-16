@@ -1,0 +1,109 @@
+@use '@/styles/variables.scss' as *;
+
+.page {
+  min-height: 100vh;
+  box-sizing: border-box;
+}
+
+.headerSection {
+  margin-bottom: $spacing-md;
+
+  .searchBar {
+    display: flex;
+    align-items: center;
+    background-color: $color-bg-card;
+    border-radius: $radius-button;
+    padding: 0 $spacing-lg;
+    height: $button-height-md;
+    box-shadow: 0 2rpx 8rpx rgba(139, 69, 19, 0.06);
+
+    .searchIcon {
+      font-size: $font-size-lg;
+      color: $color-text-tertiary;
+      margin-right: $spacing-sm;
+    }
+
+    .searchInput {
+      flex: 1;
+      font-size: $font-size-md;
+      color: $color-text-primary;
+      background: transparent;
+      border: none;
+      outline: none;
+    }
+  }
+}
+
+.categorySection {
+  margin-bottom: $spacing-md;
+
+  .categoryScroll {
+    @include scroll-x-container;
+    margin: 0 -$page-padding;
+    padding: 0 $page-padding;
+
+    .categoryItem {
+      @include scroll-x-item(160rpx);
+      margin-right: $spacing-md;
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 120rpx;
+      background-color: $color-bg-card;
+      border-radius: $radius-lg;
+      border: 2rpx solid transparent;
+      transition: all $transition-base;
+
+      &.active {
+        background: linear-gradient(135deg, rgba(139, 69, 19, 0.1) 0%, rgba(160, 82, 45, 0.1) 100%);
+        border-color: $color-primary;
+
+        .categoryName {
+          color: $color-primary;
+          font-weight: $font-weight-semibold;
+        }
+      }
+
+      &:active {
+        transform: scale(0.96);
+      }
+
+      .categoryName {
+        font-size: $font-size-md;
+        color: $color-text-secondary;
+        transition: all $transition-base;
+      }
+
+      .categoryCount {
+        font-size: $font-size-xs;
+        color: $color-text-tertiary;
+        margin-top: 4rpx;
+      }
+    }
+  }
+}
+
+.listSection {
+  .listHeader {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: $spacing-md;
+
+    .listTitle {
+      font-size: $font-size-lg;
+      font-weight: $font-weight-semibold;
+      color: $color-text-primary;
+    }
+
+    .listCount {
+      font-size: $font-size-sm;
+      color: $color-text-tertiary;
+    }
+  }
+}
+
+.emptyWrapper {
+  padding-top: $spacing-xl * 2;
+}

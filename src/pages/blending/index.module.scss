@@ -1,0 +1,227 @@
+@use '@/styles/variables.scss' as *;
+
+.page {
+  min-height: 100vh;
+  box-sizing: border-box;
+}
+
+.statsSection {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: $spacing-md;
+  margin-bottom: $spacing-md;
+}
+
+.tabSection {
+  margin-bottom: $spacing-md;
+
+  .tabs {
+    display: flex;
+    background-color: $color-bg-card;
+    border-radius: $radius-lg;
+    padding: 6rpx;
+    box-shadow: 0 2rpx 8rpx rgba(139, 69, 19, 0.06);
+
+    .tabItem {
+      flex: 1;
+      height: 80rpx;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: $radius-md;
+      transition: all $transition-base;
+
+      &.active {
+        background: linear-gradient(135deg, $color-primary 0%, $color-primary-light 100%);
+
+        .tabText {
+          color: $color-text-white;
+          font-weight: $font-weight-semibold;
+        }
+      }
+
+      &:active {
+        transform: scale(0.96);
+      }
+
+      .tabText {
+        font-size: $font-size-sm;
+        color: $color-text-secondary;
+        transition: all $transition-base;
+      }
+    }
+  }
+}
+
+.agingSection {
+  margin-bottom: $spacing-md;
+
+  .sectionHeader {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: $spacing-md;
+
+    .sectionTitle {
+      font-size: $font-size-lg;
+      font-weight: $font-weight-semibold;
+      color: $color-text-primary;
+    }
+
+    .viewAll {
+      font-size: $font-size-sm;
+      color: $color-primary;
+    }
+  }
+
+  .agingList {
+    @include scroll-x-container;
+    margin: 0 -$page-padding;
+    padding: 0 $page-padding;
+
+    .agingCard {
+      @include scroll-x-item(320rpx);
+      margin-right: $spacing-md;
+      display: inline-block;
+      background-color: $color-bg-card;
+      border-radius: $radius-lg;
+      padding: $spacing-lg;
+      box-shadow: 0 2rpx 12rpx rgba(139, 69, 19, 0.08);
+      transition: all $transition-base;
+
+      &:active {
+        transform: scale(0.98);
+      }
+
+      .cardHeader {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        margin-bottom: $spacing-md;
+
+        .agingInfo {
+          .formulaName {
+            font-size: $font-size-md;
+            font-weight: $font-weight-semibold;
+            color: $color-text-primary;
+            margin-bottom: 4rpx;
+            @include text-ellipsis;
+            max-width: 200rpx;
+          }
+
+          .batchNo {
+            font-size: $font-size-xs;
+            color: $color-text-tertiary;
+          }
+        }
+      }
+
+      .progressSection {
+        margin-bottom: $spacing-md;
+
+        .progressBar {
+          height: 12rpx;
+          background-color: $color-divider;
+          border-radius: $radius-round;
+          overflow: hidden;
+          margin-bottom: $spacing-xs;
+
+          .progressFill {
+            height: 100%;
+            background: linear-gradient(90deg, $color-primary 0%, $color-primary-light 100%);
+            border-radius: $radius-round;
+            transition: width $transition-base;
+          }
+
+          .progressFill.expiring {
+            background: linear-gradient(90deg, $color-warning 0%, $color-warning 100%);
+          }
+        }
+
+        .progressInfo {
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+
+          .progressText {
+            font-size: $font-size-xs;
+            color: $color-text-tertiary;
+          }
+
+          .expiringBadge {
+            font-size: $font-size-xs;
+            color: $color-warning;
+            font-weight: $font-weight-medium;
+          }
+        }
+      }
+
+      .agingMeta {
+        display: flex;
+        gap: $spacing-md;
+
+        .metaItem {
+          display: flex;
+          flex-direction: column;
+
+          .metaLabel {
+            font-size: $font-size-xs;
+            color: $color-text-tertiary;
+            margin-bottom: 2rpx;
+          }
+
+          .metaValue {
+            font-size: $font-size-sm;
+            color: $color-text-secondary;
+            font-weight: $font-weight-medium;
+          }
+        }
+      }
+    }
+  }
+}
+
+.listSection {
+  .listHeader {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: $spacing-md;
+
+    .listTitle {
+      font-size: $font-size-lg;
+      font-weight: $font-weight-semibold;
+      color: $color-text-primary;
+    }
+
+    .listCount {
+      font-size: $font-size-sm;
+      color: $color-text-tertiary;
+    }
+  }
+
+  .fabButton {
+    @include button-reset;
+    position: fixed;
+    right: $page-padding;
+    bottom: calc(env(safe-area-inset-bottom) + 120rpx);
+    width: 112rpx;
+    height: 112rpx;
+    border-radius: $radius-round;
+    background: linear-gradient(135deg, $color-primary 0%, $color-primary-light 100%);
+    box-shadow: 0 6rpx 24rpx rgba(139, 69, 19, 0.3);
+    color: $color-text-white;
+    font-size: 48rpx;
+    font-weight: $font-weight-bold;
+    z-index: 100;
+
+    &:active {
+      transform: scale(0.95);
+      opacity: 0.9;
+    }
+  }
+}
+
+.emptyWrapper {
+  padding-top: $spacing-xl * 2;
+}

@@ -1,0 +1,105 @@
+@use '@/styles/compat.scss';
+@use '@/styles/variables.scss' as *;
+
+// 全局样式
+page {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'PingFang SC', 'Hiragino Sans GB',
+    'STSong', 'SimSun', serif;
+  font-size: $font-size-md;
+  line-height: $line-height-normal;
+  color: $color-text-primary;
+  background: linear-gradient(180deg, #FDF5E6 0%, #FAF0E6 100%);
+  min-height: 100vh;
+}
+
+// 页面容器
+.pageContainer {
+  padding: 0 $page-padding;
+  padding-bottom: 40rpx;
+  min-height: 100vh;
+  box-sizing: border-box;
+}
+
+// 卡片基础样式
+.card {
+  background-color: $color-bg-card;
+  border-radius: $radius-lg;
+  box-shadow: 0 2rpx 12rpx rgba(139, 69, 19, 0.08);
+  padding: $spacing-lg;
+  margin-bottom: $spacing-md;
+}
+
+// 分隔线
+.divider {
+  height: 1rpx;
+  background-color: $color-divider;
+  margin: $spacing-md 0;
+}
+
+// 按钮样式
+.btnPrimary {
+  @include button-reset;
+  height: $button-height-md;
+  background: linear-gradient(135deg, $color-primary 0%, $color-primary-light 100%);
+  border-radius: $radius-button;
+  color: $color-text-white;
+  font-size: $font-size-md;
+  font-weight: $font-weight-medium;
+  min-width: 200rpx;
+  transition: all $transition-base;
+
+  &:active {
+    opacity: 0.9;
+    transform: scale(0.98);
+  }
+}
+
+.btnOutline {
+  @include button-reset;
+  height: $button-height-md;
+  background-color: transparent;
+  border: 2rpx solid $color-primary;
+  border-radius: $radius-button;
+  color: $color-primary;
+  font-size: $font-size-md;
+  font-weight: $font-weight-medium;
+  min-width: 200rpx;
+  transition: all $transition-base;
+
+  &:active {
+    background-color: $color-tag-bg-primary;
+    transform: scale(0.98);
+  }
+}
+
+// 标签样式
+.tag {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4rpx 16rpx;
+  border-radius: $radius-sm;
+  font-size: $font-size-xs;
+  white-space: nowrap;
+
+  &.tagPrimary {
+    background-color: $color-tag-bg-primary;
+    color: $color-primary;
+  }
+
+  &.tagSuccess {
+    background-color: $color-tag-bg-success;
+    color: $color-stock-ok;
+  }
+
+  &.tagWarning {
+    background-color: $color-tag-bg-warning;
+    color: $color-stock-warning;
+  }
+}
+
+// 滚动容器
+.scrollContainer {
+  height: 100%;
+  box-sizing: border-box;
+}

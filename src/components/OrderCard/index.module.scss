@@ -1,0 +1,186 @@
+@use '@/styles/variables.scss' as *;
+
+.card {
+  background-color: $color-bg-card;
+  border-radius: $radius-lg;
+  box-shadow: 0 2rpx 12rpx rgba(139, 69, 19, 0.08);
+  margin-bottom: $spacing-md;
+  overflow: hidden;
+  transition: all $transition-base;
+
+  &:active {
+    transform: scale(0.98);
+    box-shadow: 0 1rpx 6rpx rgba(139, 69, 19, 0.1);
+  }
+
+  .header {
+    background: linear-gradient(135deg, rgba(139, 69, 19, 0.05) 0%, rgba(160, 82, 45, 0.05) 100%);
+    padding: $spacing-md $spacing-lg;
+    border-bottom: 1rpx solid $color-divider;
+
+    .orderNoRow {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 4rpx;
+
+      .orderNo {
+        font-size: $font-size-sm;
+        font-weight: $font-weight-semibold;
+        color: $color-text-primary;
+      }
+    }
+
+    .createTime {
+      font-size: $font-size-xs;
+      color: $color-text-tertiary;
+    }
+  }
+
+  .content {
+    padding: $spacing-lg;
+
+    .customerInfo {
+      display: flex;
+      align-items: center;
+      gap: $spacing-md;
+      margin-bottom: $spacing-md;
+
+      .customerName {
+        font-size: $font-size-md;
+        font-weight: $font-weight-semibold;
+        color: $color-text-primary;
+      }
+
+      .customerPhone {
+        font-size: $font-size-sm;
+        color: $color-text-secondary;
+      }
+    }
+
+    .orderInfo {
+      margin-bottom: $spacing-md;
+
+      .productName {
+        font-size: $font-size-md;
+        color: $color-text-primary;
+        margin-bottom: $spacing-sm;
+        display: flex;
+        align-items: center;
+        gap: $spacing-sm;
+
+        .customTag {
+          font-size: $font-size-xs;
+          color: $color-warning;
+          background-color: $color-tag-bg-warning;
+          padding: 2rpx 12rpx;
+          border-radius: $radius-sm;
+        }
+      }
+
+      .quantityRow {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+
+        .quantity {
+          font-size: $font-size-sm;
+          color: $color-text-secondary;
+        }
+
+        .price {
+          font-size: $font-size-lg;
+          font-weight: $font-weight-bold;
+          color: $color-primary;
+        }
+      }
+    }
+
+    .progressWrapper {
+      margin-bottom: $spacing-md;
+
+      .progressDots {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: $spacing-xs;
+
+        .dotContainer {
+          display: flex;
+          align-items: center;
+          flex: 1;
+
+          .dot {
+            width: 20rpx;
+            height: 20rpx;
+            border-radius: $radius-round;
+            background-color: $color-border;
+            flex-shrink: 0;
+
+            &.dotCompleted {
+              background-color: $color-success;
+            }
+
+            &.dotProcessing {
+              background-color: $color-primary;
+              animation: pulse 1.5s ease-in-out infinite;
+            }
+          }
+
+          .line {
+            flex: 1;
+            height: 4rpx;
+            background-color: $color-border;
+            margin: 0 $spacing-xs;
+
+            &.lineCompleted {
+              background-color: $color-success;
+            }
+          }
+        }
+      }
+
+      .progressText {
+        font-size: $font-size-xs;
+        color: $color-text-tertiary;
+        text-align: right;
+      }
+    }
+
+    .paymentRow {
+      display: flex;
+      align-items: center;
+      gap: $spacing-md;
+      padding-top: $spacing-md;
+      border-top: 1rpx solid $color-divider;
+
+      .paymentLabel {
+        font-size: $font-size-sm;
+        color: $color-text-tertiary;
+      }
+
+      .paidAmount {
+        font-size: $font-size-sm;
+        font-weight: $font-weight-semibold;
+        color: $color-success;
+      }
+
+      .unpaidAmount {
+        font-size: $font-size-sm;
+        color: $color-warning;
+        margin-left: auto;
+      }
+    }
+  }
+}
+
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.7;
+    transform: scale(1.1);
+  }
+}
